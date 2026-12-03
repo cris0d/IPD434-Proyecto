@@ -1,0 +1,26 @@
+# Entorno para generar el IP de la CNN de ECG con hls4ml (IPD477)
+# Python 3.11-3.13 en Linux (TensorFlow 2.21 no soporta 3.10). Vitis/Vivado 2025.2 se instalan aparte (no van en pip).
+
+# --- Modelo ---
+tensorflow==2.21.0          # trae Keras 3, necesario para leer los .keras guardados en Colab
+keras==3.15.1
+
+# --- hls4ml ---
+hls4ml==1.3.0
+quantizers==1.2.2           # con quantizers 2.x, hls4ml 1.3 no importa
+
+# --- Datos, métricas y gráficos ---
+numpy>=1.26,<3
+pandas>=2.2
+scikit-learn>=1.5
+matplotlib>=3.8
+pyyaml>=6.0
+h5py>=3.11
+pydot>=3.0                  # diagrama del modelo (requiere graphviz del sistema)
+
+# --- Prueba en placa (UART) ---
+pyserial>=3.5
+
+# --- Jupyter ---
+jupyterlab>=4.2
+ipykernel>=6.29

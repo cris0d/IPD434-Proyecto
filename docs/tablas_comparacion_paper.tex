@@ -1,0 +1,51 @@
+% Tablas de comparación con Inadagbo et al. (SPA 2023).
+% Requiere \usepackage{booktabs} y \usepackage{graphicx} (para \resizebox, ajusta al ancho de columna IEEE).
+
+\begin{table}[!t]
+\centering
+\caption{Comparación con la implementación del trabajo de referencia}
+\label{tab:comparacion_paper}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+ & Referencia [Tensil] & Este trabajo [hls4ml] \\
+\midrule
+Tipo de convolución      & 2-D                    & 1-D \\
+Red                      & ResNet-20              & CNN residual (2 bloques, 8 filtros) \\
+Parámetros               & n.r.                   & 7\,133 \\
+Plataforma               & PYNQ-Z1 (XC7Z020)      & Zybo Z7-10 (XC7Z010) \\
+Muestras de entrada      & 187                    & 94 \\
+Activación               & ReLU                   & ReLU \\
+MAC por inferencia       & 47\,560                & 70\,720 \\
+Precisión numérica       & n.r.                   & \texttt{ap\_fixed<12,6>} \\
+Reloj                    & 100~MHz                & 50~MHz (máx.\ $\approx$74~MHz) \\
+Accuracy                 & 99,1\,\%               & 98,10\,\% \\
+F1 macro                 & n.r.                   & 0,898 \\
+Latencia por latido      & n.r.                   & 0,67~ms (1) / 0,82~ms (2) \\
+Potencia total on-chip   & 1,53~W                 & 1,76~W \\
+Potencia del acelerador  & n.r.                   & 0,073~W \\
+Energía por inferencia   & n.r.                   & 49~\textmu J (3) \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}\parbox{\columnwidth}{\footnotesize n.r.: no reportado. (1) cómputo del IP; (2) incluye escritura y lectura AXI-Lite; (3) potencia del IP $\times$ latencia de cómputo. Test completo: 21\,892 latidos.}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Utilización de recursos del diseño completo (PS + interconexión + acelerador)}
+\label{tab:recursos_paper}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Referencia (XC7Z020)} & \multicolumn{2}{c}{Este trabajo (XC7Z010)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Recurso & Usado & \% (4) & Usado & \% \\
+\midrule
+LUT   & 17\,579 & 33,0 & 12\,605 & 71,6 \\
+FF    & 20\,060 & 18,9 & 15\,696 & 44,6 \\
+BRAM  & 1\,374 (5) & --- & 36 & 60,0 \\
+DSP   & 85      & 38,6 & 14      & 17,5 \\
+IO (PL) & 36    & ---  & 0       & 0,0 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\parbox{\columnwidth}{\footnotesize (4) recalculado sobre los recursos reales del XC7Z020 (53\,200 LUT, 106\,400 FF, 220 DSP). (5) valor reportado; excede los 140 BRAM36 del XC7Z020, por lo que no es comparable.}
+\end{table}
