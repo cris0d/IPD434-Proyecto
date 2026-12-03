@@ -1,6 +1,6 @@
 # Clasificación de latidos de ECG en una FPGA con hls4ml
 
-Proyecto de los cursos IPD434 (Seminario de Soft Computing) e IPD477 (Bioingeniería Electrónica), UTFSM.
+Proyecto del cursos IPD434 (Seminario de Soft Computing), UTFSM.
 Extiende el artículo de Inadagbo et al., *"Exploiting FPGA Capabilities for Accelerated Biomedical Computing"* (IEEE SPA 2023):
 
 1. **Réplica** de las redes del artículo (LSTM, CNN, Bi-LSTM, DBN) y de su ResNet-20.
